@@ -116,7 +116,7 @@
     # Check https://github.com/odoo/odoo/blob/13.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
     'category': 'Job Cost',
-    'version': '18.0.25.7.16',
+    'version': '20.0.25.7.16',
     'subversion': '13.50',
     'license': 'AGPL-3',
 
