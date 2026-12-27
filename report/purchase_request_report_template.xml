@@ -7,7 +7,7 @@
                         <table class="table table-sm" style="width: 100%; text-align: right;">
                             <tr>
                                 <td style="text-align: left;">
-                                    <h1>Solicitud de Compra: <span t-esc="docs.name"/></h1>
+                                    <h1>Solicitud de Compra: <span t-out="docs.name"/></h1>
                                 </td>
                                 <td>
                                     <p>F-COM-01</p>
@@ -21,31 +21,31 @@
                         <table class="table table-sm">
                             <tr>
                                 <td><strong>Empleado:</strong></td>
-                                <td t-esc="docs.employee_id.display_name"/>
+                                <td t-out="docs.employee_id.display_name"/>
                             </tr>
                             <tr>
                                 <td><strong>Departamento:</strong></td>
-                                <td t-esc="docs.department_id.display_name"/>
+                                <td t-out="docs.department_id.display_name"/>
                             </tr>
                             <tr>
                                 <td><strong>Responsable:</strong></td>
-                                <td t-esc="docs.request_responsible.display_name"/>
+                                <td t-out="docs.request_responsible.display_name"/>
                             </tr>
                             <tr>
                                 <td><strong>Almacén:</strong></td>
-                                <td t-esc="docs.warehouse_id.name"/>
+                                <td t-out="docs.warehouse_id.name"/>
                             </tr>
                             <tr>
                                 <td><strong>Fecha de Solicitud:</strong></td>
-                                <td t-esc="docs.request_date"/>
+                                <td t-out="docs.request_date"/>
                             </tr>
                             <tr>
                                 <td><strong>Empresa:</strong></td>
-                                <td t-esc="docs.company_id.name"/>
+                                <td t-out="docs.company_id.name"/>
                             </tr>
                             <tr>
                                 <td><strong>Prioridad:</strong></td>
-                                <td t-esc="docs.priority"/>
+                                <td t-out="docs.priority"/>
                             </tr>
                         </table>
                     </div>
@@ -64,17 +64,17 @@
                             <tbody>
                                 <t t-foreach="docs.pr_lines" t-as="line">
                                     <tr>
-                                        <td t-esc="line.product_id.product_tmpl_id.display_name"/>
+                                        <td t-out="line.product_id.product_tmpl_id.display_name"/>
                                         <td>
                                             <ul>
                                                 <t t-foreach="line.vendor_ids" t-as="vendor">
-                                                    <li t-esc="vendor.display_name"/>
+                                                    <li t-out="vendor.display_name"/>
                                                 </t>
                                             </ul>
                                         </td>
-                                        <td t-esc="line.product_qty"/>
-                                        <td t-esc="line.product_uom.name"/>
-                                        <td t-esc="line.account_analytic_id.name"/>
+                                        <td t-out="line.product_qty"/>
+                                        <td t-out="line.product_uom.name"/>
+                                        <td t-out="line.account_analytic_id.name"/>
                                     </tr>
                                 </t>
                             </tbody>
@@ -82,7 +82,7 @@
                     </div>
                     <div>
                         <h3>Motivo de la Solicitud</h3>
-                        <p t-esc="docs.description"/>
+                        <p t-out="docs.description"/>
                     </div>
                 </div>
             </main>
