@@ -39,7 +39,7 @@ class EthicsPurchaseRequest(models.Model):
             'type': 'ir.actions.act_window',
             'name': 'Select Vehicle',
             'res_model': 'fleet.vehicle.data',
-            'view_mode': 'tree',
+            'view_mode': 'list',
             'target': 'new',
         }
 
@@ -106,7 +106,7 @@ class EthicsPurchaseRequest(models.Model):
         action = {
             'type': 'ir.actions.act_window',
             'name': 'Last 7 Days Requests',
-            'view_mode': 'tree,form',
+            'view_mode': 'list,form',
             'res_model': 'purchase.request',
             'domain': [('request_date', '>=', date_from), ('request_date', '<=', today)],
             'context': {'default_request_date': today},

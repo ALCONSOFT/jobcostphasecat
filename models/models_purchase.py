@@ -890,7 +890,7 @@ class PurchaseOrderLine(models.Model):
             'name': 'Historial de Compras',
             'type': 'ir.actions.act_window',
             'res_model': 'purchase.order.line',
-            'view_mode': 'tree,form',
+            'view_mode': 'list,form',
             'domain': domain,
             # target = 'current' abre la vista en la misma pestaña
             # target = 'new' la abre como pop-up

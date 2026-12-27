@@ -34,7 +34,7 @@
             </field>
         </record>
 
-        <!-- Tree View -->
+        <!-- List View -->
         <record id="view_purchase_report_tree_inherit" model="ir.ui.view">
             <field name="name">purchase.report.tree.inherit</field>
             <field name="model">purchase.report</field>
