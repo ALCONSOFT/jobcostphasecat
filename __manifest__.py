@@ -139,7 +139,6 @@
     'data': [
         ####### ESTO IMPEDIA QUE SE PUDIERA VER EL MENU ########################
         'security/security_view.xml',
-        'security/ir.model.access.csv',
         ###############################
         'views/res_config_settings_views.xml',
         'views/views2.xml',
@@ -163,9 +162,9 @@
         'views/views_res_partners.xml',
         'views/views_purchase_order_line_tree.xml',
         'report/reports_purchase.xml',
-        'security/purchase_request_rules.xml',
         'data/email_templates_jc.xml',
         'views/views_stock_product.xml',
+        'security/ir.access.csv',
     ],
     # only loaded in demonstration mode
     'demo': [

@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_jobcostphasecat_category_user,jobcostphasecat.category.user,project.category,project.group_project_user,crud,
+access_jobcostphasecat_costtype_user,jobcostphasecat.costtype.user,project.costtype,project.group_project_user,crud,
+access_jobcostphasecat_phaseproject_user,jobcostphasecat.phaseproject.user,project.phaseproject,project.group_project_user,crud,
+access_jobcostphasecat_closeddate_user,jobcostphasecat.closeddate.user,stock.picking.closed,project.group_project_user,r,
+access_jobcostphasecat_closeddate_manager,jobcostphasecat.closeddate.manager,stock.picking.closed,project.group_project_manager,crud,
+access_jobcostphasecat_stockmensaje_user,jobcostphasecat.stockmensaje.user,stock.mensaje,project.group_project_user,crud,
+access_jobcostphasecat_valores_defaults,jobcostphasecat.valores.defaults,valores.defaults,base.group_everyone,crud,
+access_purchase_request_line_user,jobcostphasecat.purchase.request.line.user,purchase.request.line,ethics_purchase_request.group_request_user,crud,
+rule_purchase_request_exclude_user_warehouses,Restringir solicitudes por almacenes no permitidos,purchase.request,ethics_purchase_request.group_request_user,crud,"[('warehouse_id', 'not in', user.warehouse_ids.ids)]"
+access_pr_reject_reason,jobcostphasecat.access_pr_reject_reason,pr.reject.reason,jobcostphasecat.group_request_auditor,crud,
+access_add_pr_reason,jobcostphasecat.access_add_pr_reason,add.pr.reason,jobcostphasecat.group_request_auditor,crud,
+access_fleet_vehicle_data,access.fleet.vehicle.data,fleet.vehicle.data,base.group_everyone,crud,
