@@ -36,7 +36,7 @@
                     <!-- Filtro para request_date igual al día actual -->
                     <filter string="SdC de Hoy"
                         name="today_requests"
-                        domain="[('request_date', '=', context_today())]"
+                        domain="[('request_date', '=', 'now')]"
                         help="Show requests of today."/>
                 </xpath>
 
