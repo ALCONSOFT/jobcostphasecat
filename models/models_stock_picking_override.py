@@ -20,7 +20,7 @@ class StockPickingFinalOverride(models.Model):
         Método copy() con prioridad final sobre ac_sync_odoo_odoo
         """
         # Verificar si en configuracion de compras se permite duplicar transferencias en estado solo plantillas
-        allow_transfer_duplication = self.env['ir.config_parameter'].sudo().get_param(
+        allow_transfer_duplication = self.env['ir.config_parameter'].sudo().get_str(
             'jobcostphasecat.allow_transfer_duplication', default=False)
         
         if not allow_transfer_duplication:

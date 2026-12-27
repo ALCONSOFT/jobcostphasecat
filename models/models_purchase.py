@@ -55,7 +55,7 @@ class PurchaseOrder(models.Model):
 
     @api.depends('company_id')
     def _compute_allow_qty_change(self):
-        param = self.env['ir.config_parameter'].sudo().get_param('jobcostphasecat.allow_qty_change', 'False')
+        param = self.env['ir.config_parameter'].sudo().get_str('jobcostphasecat.allow_qty_change', 'False')
         for record in self:
             record.allow_qty_change = param.lower() == 'true'
 

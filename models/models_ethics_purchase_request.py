@@ -524,14 +524,14 @@ class EthicsPuchasRequestLine(models.Model):
 
     def _compute_require_phase_id(self):
         for record in self:
-            record.require_phase_id = self.env['ir.config_parameter'].sudo().get_param('jobcostphasecat.require_phase_id', 'False').lower() == 'true'
+            record.require_phase_id = self.env['ir.config_parameter'].sudo().get_str('jobcostphasecat.require_phase_id', 'False').lower() == 'true'
 
     @api.model_create_multi
     def create(self, vals_list):
         records = super().create(vals_list)
         # Validar después de creación
         if self.env['ir.config_parameter'].sudo()\
-               .get_param('jobcostphasecat.require_phase_id','False').lower() == 'true':
+               .get_str('jobcostphasecat.require_phase_id','False').lower() == 'true':
             for rec in records:
                 if not rec.phase_id:
                     raise UserError(_("Debe seleccionar la Fase antes de guardar."))
@@ -541,7 +541,7 @@ class EthicsPuchasRequestLine(models.Model):
         res = super().write(vals)
         # Validar después de escritura
         if self.env['ir.config_parameter'].sudo()\
-               .get_param('jobcostphasecat.require_phase_id','False').lower() == 'true':
+               .get_str('jobcostphasecat.require_phase_id','False').lower() == 'true':
             for rec in self:
                 if not rec.phase_id:
                     raise UserError(_("Debe seleccionar la Fase antes de guardar."))

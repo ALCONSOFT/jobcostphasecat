@@ -198,7 +198,7 @@ class JC_StockMove(models.Model):
         moves = super().create(vals_list)
         # Leer parámetro
         require = self.env['ir.config_parameter'].sudo() \
-            .get_param('jobcostphasecat.require_phase_id_out_transfer', 'False') \
+            .get_str('jobcostphasecat.require_phase_id_out_transfer', 'False') \
             .lower() == 'true'
         if require:
             for move in moves:
@@ -210,7 +210,7 @@ class JC_StockMove(models.Model):
         res = super().write(vals)
         # Leer parámetro
         require = self.env['ir.config_parameter'].sudo() \
-            .get_param('jobcostphasecat.require_phase_id_out_transfer', 'False') \
+            .get_str('jobcostphasecat.require_phase_id_out_transfer', 'False') \
             .lower() == 'true'
         if require:
             for move in self:
