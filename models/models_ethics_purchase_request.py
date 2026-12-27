@@ -479,14 +479,14 @@ class EthicsPuchasRequestLine(models.Model):
         readonly=True
     )
 
-    _sql_constraints = [
-        ('accountable_required_fields',
-            "CHECK(display_type IS NOT NULL OR (name IS NOT NULL))",
-            "Missing required fields on accountable service order line."),
-        ('non_accountable_null_fields',
-            "CHECK(display_type IS NULL OR (name IS NOT NULL))",
-            "Forbidden values on non-accountable service order line"),
-    ]
+    _accountable_required_fields = models.Constraint(
+        'CHECK(display_type IS NOT NULL OR (name IS NOT NULL))',
+        "Missing required fields on accountable service order line.",
+    )
+    _non_accountable_null_fields = models.Constraint(
+        'CHECK(display_type IS NULL OR (name IS NOT NULL))',
+        "Forbidden values on non-accountable service order line",
+    )
 
     @api.model_create_multi
     def create(self, vals_list):

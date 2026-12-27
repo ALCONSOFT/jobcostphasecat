@@ -37,9 +37,10 @@ class ProductTemplate(models.Model):
         index=True  # Para búsquedas rápidas
     )
 
-    _sql_constraints = [
-        ('part_number_unique', 'unique(part_number)', 'El número de parte/código de fabricante debe ser único')
-    ]
+    _part_number_unique = models.Constraint(
+        'unique(part_number)',
+        "El n\u00famero de parte/c\u00f3digo de fabricante debe ser \u00fanico",
+    )
     
 
     # Campos con tracking para la bitácora

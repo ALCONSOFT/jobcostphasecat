@@ -93,10 +93,14 @@ class PurchaseOrder(models.Model):
     )
     
 
-    _sql_constraints = [
-        ('global_discount_percentage_limit', 'CHECK(global_discount_percentage >= 0.0 AND global_discount_percentage <= 100.0)', 'Global discount percentage must be between 0 and 100%.'),
-        ('global_discount_fixed_amount_positive', 'CHECK(global_discount_fixed_amount >= 0.0)', 'Global discount fixed amount must be positive.'),
-    ]
+    _global_discount_percentage_limit = models.Constraint(
+        'CHECK(global_discount_percentage >= 0.0 AND global_discount_percentage <= 100.0)',
+        "Global discount percentage must be between 0 and 100%.",
+    )
+    _global_discount_fixed_amount_positive = models.Constraint(
+        'CHECK(global_discount_fixed_amount >= 0.0)',
+        "Global discount fixed amount must be positive.",
+    )
 
     # Calculo de totales tomando en cuen.hideta los llas lineas ocultas hide
 
@@ -699,18 +703,14 @@ class PurchaseOrderLine(models.Model):
         tracking=True)
     
 
-    _sql_constraints = [
-        (
-            "discount_limit",
-            "CHECK (discount <= 100.0)",
-            "Discount must be lower than 100%.",
-        ),
-        (
-            "discount_fixed_amount_limit",
-            "CHECK (discount_fixed_amount >= 0.0)",
-            "Discount amount must be positive.",
-        )
-    ]
+    _discount_limit = models.Constraint(
+        'CHECK (discount <= 100.0)',
+        "Discount must be lower than 100%.",
+    )
+    _discount_fixed_amount_limit = models.Constraint(
+        'CHECK (discount_fixed_amount >= 0.0)',
+        "Discount amount must be positive.",
+    )
 
     price_unit_discounted = fields.Monetary(
         compute='_compute_price_unit_discounted', 
