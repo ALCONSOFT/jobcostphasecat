@@ -112,7 +112,7 @@
                 <tr>
                   <td style="padding-top: 10px;">
                   <div style="color: #444; font-size: 13px;">
-                    <t t-raw="object.user_id.signature"/>
+                    <t t-out="object.user_id.signature"/>
                   </div>
                   </td>
                 </tr>
