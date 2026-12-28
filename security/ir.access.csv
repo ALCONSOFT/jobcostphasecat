@@ -11,3 +11,4 @@ rule_purchase_request_exclude_user_warehouses,Restringir solicitudes por almacen
 access_pr_reject_reason,jobcostphasecat.access_pr_reject_reason,pr.reject.reason,jobcostphasecat.group_request_auditor,crud,
 access_add_pr_reason,jobcostphasecat.access_add_pr_reason,add.pr.reason,jobcostphasecat.group_request_auditor,crud,
 access_fleet_vehicle_data,access.fleet.vehicle.data,fleet.vehicle.data,base.group_everyone,crud,
+access_ir_attachment_group_attachment_user,adjuntos: acceso total para el grupo de adjuntos,ir.attachment,jobcostphasecat.group_attachment_user,crud,

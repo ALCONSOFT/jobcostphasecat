@@ -20,7 +20,7 @@
                             <tr t-att-class="'bg-100 fw-bold o_line_section' if line.display_type == 'line_section' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
                                 <t t-if="not line.display_type">
                                     <td id="product">
-                                        <span t-field="line.name"/>
+                                        <span t-field="line.label"/>
                                         <t t-if="line.account_analytic_id">
                                             <span> / </span>
                                             <span t-out="line.account_analytic_id.name[:5]"/>
@@ -48,14 +48,14 @@
                                 </t>
                                 <t t-if="line.display_type == 'line_section'">
                                     <td colspan="99" id="section">
-                                        <span t-field="line.name"/>
+                                        <span t-field="line.label"/>
                                     </td>
                                     <t t-set="current_section" t-value="line"/>
                                     <t t-set="current_subtotal" t-value="0"/>
                                 </t>
                                 <t t-if="line.display_type == 'line_note'">
                                     <td colspan="99" id="note">
-                                        <span t-field="line.name"/>
+                                        <span t-field="line.label"/>
                                     </td>
                                 </t>
                             </tr>

@@ -145,7 +145,7 @@
         <t t-foreach="object.order_line" t-as="line">
           <tr>
             <td style="padding: 6px; border: 1px solid #d0e5f7;">
-              <t t-out="line.name or line.product_id.display_name"/>
+              <t t-out="line.label or line.product_id.display_name"/>
             </td>
             <td style="padding: 6px; border: 1px solid #d0e5f7;">
               <t t-out="line.product_qty"/>

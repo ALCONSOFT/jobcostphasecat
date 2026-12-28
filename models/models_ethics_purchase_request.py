@@ -308,8 +308,15 @@ class EthicsPurchaseRequest(models.Model):
             )
 
 
-    @api.model
-    def create(self, vals):
+    @api.model_create_multi
+    def create(self, vals_list):
+        # Odoo 20: create siempre recibe una lista; se conserva la lógica por registro
+        records = self.browse()
+        for vals in vals_list:
+            records += self._create_single_ethics_purchase_request(vals)
+        return records
+
+    def _create_single_ethics_purchase_request(self, vals):
         if vals.get('warehouse_id'):
             #vals['warehouse_id'] = self.warehouse_id.id
             vals['sequence_alter'] = self._get_sequence(vals['warehouse_id'])
