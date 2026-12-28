@@ -55,7 +55,7 @@ class MailComposeMessage(models.TransientModel):
             for attach_fname, attach_datas in values.pop('attachments', []):
                 data_attach = {
                     'name': attach_fname,
-                    'datas': attach_datas,
+                    'raw': attach_datas,
                     'res_model': 'mail.compose.message',
                     'res_id': 0,
                     'type': 'binary',

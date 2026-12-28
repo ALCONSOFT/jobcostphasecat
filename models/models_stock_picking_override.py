@@ -60,7 +60,7 @@ class StockPickingFinalOverride(models.Model):
                 res = super().copy(default=default)
                 
                 # Inicializa el campo analytic_account_id en todos los registros relacionados de stock.move
-                for move in res.move_ids_without_package:
+                for move in res.move_ids:
                     move.account_analytic_id = False
                 
                 # Copia el valor de full_analytic_account_id en cada una de las líneas
@@ -77,7 +77,7 @@ class StockPickingFinalOverride(models.Model):
             res = super().copy(default=default)
             
             # Inicializa el campo analytic_account_id en todos los registros relacionados de stock.move
-            for move in res.move_ids_without_package:
+            for move in res.move_ids:
                 move.account_analytic_id = False
             
             # Copia el valor de full_analytic_account_id en cada una de las líneas

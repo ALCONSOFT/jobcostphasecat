@@ -78,7 +78,7 @@
                 </field>
                 
                 <xpath
-                    expr="//field[@name='move_ids_without_package']/list/field[@name='analytic_distribution']"
+                    expr="//field[@name='move_ids']/list/field[@name='analytic_distribution']"
                     position="after"
                 >
                     <field name="category_id" optional="hide"/>
@@ -105,7 +105,7 @@
                 </xpath>
      
                 <xpath
-                    expr="//field[@name='move_ids_without_package']/list/field[@name='analytic_distribution']"
+                    expr="//field[@name='move_ids']/list/field[@name='analytic_distribution']"
                     position="replace"
                 >
                     <field
