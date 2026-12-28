@@ -6,7 +6,6 @@ import datetime
 from datetime import date, time, timezone
 from odoo import api, fields, models, _, tools
 ##
-from odoo.osv import expression
 from odoo.tools import DEFAULT_SERVER_DATETIME_FORMAT
 from odoo.tools.float_utils import float_is_zero
 from odoo.exceptions import AccessError, UserError, ValidationError, ValidationError, RedirectWarning
@@ -24,7 +23,6 @@ class JC_vsqlcss(models.Model):
     _auto = False
 
     name = fields.Char(string='Salida Inventario Bodega Fecha', readonly=True)
-    id = fields.Integer(string='Linea', readonly=True)
     active = fields.Boolean('Activo', default=True, readonly=True)
     paquete_inventario = fields.Char(string='Paquete Inventario', readony=True)
     documento_inventario = fields.Char(string='Documento Inventario', readony=True)

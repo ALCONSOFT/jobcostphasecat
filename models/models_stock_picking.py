@@ -8,7 +8,6 @@ from email.policy import default
 #from tkinter import N
 from odoo import api, fields, models, _, tools
 ##
-from odoo.osv import expression
 from odoo.tools import DEFAULT_SERVER_DATETIME_FORMAT
 from odoo.tools.float_utils import float_is_zero
 from odoo.exceptions import AccessError, UserError, ValidationError, ValidationError, RedirectWarning

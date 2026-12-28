@@ -14,7 +14,6 @@ class StockPickingFinalOverride(models.Model):
     _inherit = "stock.picking"
     _order = "id desc"  # Forzar orden de herencia
 
-    @api.returns('self', lambda value: value.id)
     def copy(self, default=None):
         """
         Método copy() con prioridad final sobre ac_sync_odoo_odoo

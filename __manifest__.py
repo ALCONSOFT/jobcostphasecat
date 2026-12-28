@@ -168,7 +168,6 @@
     ],
     # only loaded in demonstration mode
     'demo': [
-        'demo/demo.xml',
 
     ],
     # Aplicacion:  si aparace cierto (true) esta modulo sera una aplicacion que aprecera en el listado de aplicaciones de odoo.

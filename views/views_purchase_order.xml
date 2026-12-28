@@ -72,7 +72,7 @@
                 </xpath>
                 <!-- Agregar campo computado para subtotal-->
 
-                <xpath expr="//field[@name='notes']" position="after">
+                <xpath expr="//field[@name='note']" position="after">
                     <!-- Sección principal dividida en 2 columnas equilibradas -->
                     <group string="Descuentos y Totales" col="4" colspan="4">
                         
@@ -133,13 +133,13 @@
                 <xpath expr="//field[@name='price_unit']" position="attributes">
                     <attribute name="decoration-danger">hide == True</attribute>
                 </xpath>
-                <xpath expr="//field[@name='taxes_id']" position="attributes">
+                <xpath expr="//field[@name='tax_ids']" position="attributes">
                     <attribute name="decoration-danger">hide == True</attribute>
                 </xpath>
                 <xpath expr="//field[@name='price_subtotal']" position="attributes">
                     <attribute name="decoration-danger">hide == True</attribute>
                 </xpath>
-                <xpath expr="//field[@name='product_uom']" position="attributes">
+                <xpath expr="//field[@name='uom_id']" position="attributes">
                     <attribute name="decoration-danger">hide == True</attribute>
                 </xpath>
 
@@ -239,10 +239,11 @@
         <record id="purchase_order_form_discounted_price" model="ir.ui.view">
             <field name="name">purchase.order.form.discounted.price</field>
             <field name="model">purchase.order</field>
-            <field name="inherit_id" ref="purchase_discount.purchase_order_form"/>
+            <!-- Odoo 20: el descuento por linea es nativo; se hereda la vista base -->
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
             <field name="arch" type="xml">
                 <!-- Insertar campo después del campo 'price_unit' -->
-                <xpath expr="//field[@name='price_unit']" position="after">
+                <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
                     <field name="price_unit_discounted" string="P.U.Desc."
                         decoration-danger="hide == True" readonly="1"/>
                 </xpath>

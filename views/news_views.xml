@@ -50,7 +50,7 @@
                 <kanban default_group_by="state" default_filter="no_purchases" class="o_kanban_small_column">
                     <field name="state"/>
                     <templates>
-                        <t t-name="kanban-box">
+                        <t t-name="card">
                             <div class="oe_kanban_global_click o_kanban_card">
                                 <div class="o_kanban_card_header">
                                     <div class="o_kanban_card_header_title">

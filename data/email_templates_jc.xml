@@ -151,7 +151,7 @@
               <t t-out="line.product_qty"/>
             </td>
             <td style="padding: 6px; border: 1px solid #d0e5f7;">
-              <t t-out="line.product_uom.name"/>
+              <t t-out="line.uom_id.name"/>
             </td>
             <td style="padding: 6px; border: 1px solid #d0e5f7;">
               <t t-out="line.price_unit"/>

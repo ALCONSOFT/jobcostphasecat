@@ -223,7 +223,7 @@ class PurchaseOrder(models.Model):
                     })
 
     @api.depends_context('lang')
-    @api.depends('order_line.taxes_id', 'order_line.price_subtotal', 'amount_total', 'amount_untaxed')
+    @api.depends('order_line.tax_ids', 'order_line.price_subtotal', 'amount_total', 'amount_untaxed')
     def _compute_tax_totals(self):
         # Método temporalmente comentado para Odoo 18 - usar método padre
         # El método _prepare_tax_totals no existe en Odoo 18
@@ -451,10 +451,9 @@ class PurchaseOrder(models.Model):
                 # Crear movimientos de stock manualmente y asignar analítica
                 for move_out in moves_out:
                     move_vals = {
-                        'name': move_out.name,
                         'product_id': move_out.product_id.id,
                         'product_uom_qty': move_out.product_uom_qty,
-                        'product_uom': move_out.product_uom.id,
+                        'uom_id': move_out.uom_id.id,
                         'picking_id': picking_in.id,
                         'location_id': move_out.location_id.id,
                         'location_dest_id': move_out.location_dest_id.id,
@@ -728,7 +727,7 @@ class PurchaseOrderLine(models.Model):
             else:
                 line.price_unit_discounted = line.price_unit
 
-    @api.depends('product_qty', 'price_unit', 'taxes_id', 'discount', 'discount_type', 'discount_fixed_amount')
+    @api.depends('product_qty', 'price_unit', 'tax_ids', 'discount', 'discount_type', 'discount_fixed_amount')
     def _compute_amount(self):
         for line in self:
             price_reduce = 0.0
@@ -762,9 +761,9 @@ class PurchaseOrderLine(models.Model):
 
             price_on_line = line.product_qty * price_reduce
             # 2025.05.30: Se recalcula los impuestos para evitar CacheMiss en company_id
-            if line.taxes_id:
+            if line.tax_ids:
                 # recarga los impuestos para evitar CacheMiss en company_id
-                taxes_rs = self.env['account.tax'].browse(line.taxes_id.ids)
+                taxes_rs = self.env['account.tax'].browse(line.tax_ids.ids)
                 # opcional: asegurar flush si acabas de crear impuestos en la misma transacción
                 self.env.cr.flush()
                 taxes_rs = taxes_rs.with_company(line.order_id.company_id)

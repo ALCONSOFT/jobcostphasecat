@@ -261,7 +261,7 @@ class EthicsPurchaseRequest(models.Model):
                         'product_id': line.product_id.id,
                         'name': line.name if line.display_type else line.product_id.name, 
                         'product_qty': line.product_qty, 
-                        'product_uom': line.product_uom.id, 
+                        'uom_id': line.product_uom.id, 
                         'price_unit': 0.0, 
                         'display_type': line.display_type or False, 
                         'vehicle_id': line.vehicle_id.id if line.vehicle_id else False,
@@ -419,7 +419,7 @@ class EthicsPuchasRequestLine(models.Model):
                                             string='Cuenta Analítica',
                                             default=lambda self: self._default_aaid(), tracking=True)
     product_qty = fields.Float('Quantity', default=1, tracking=True)
-    product_uom = fields.Many2one('uom.uom', related='product_id.uom_po_id', tracking=True,
+    product_uom = fields.Many2one('uom.uom', related='product_id.uom_id', tracking=True,
         help="This comes from the product form.")
     vendor_ids = fields.Many2many('res.partner', tracking=True)
     # 2025.01.29: Agregando campo de Fase
@@ -762,7 +762,6 @@ class FleetVehicleData(models.Model):
     _description = 'Fleet Vehicle Data'
     _auto = False
 
-    id = fields.Integer(string='Linea', readonly=True)
     vehicle_id = fields.Integer(string='Vehicle ID', readonly=True)
     name = fields.Char(string='Vehicle Name', readonly=True)
     license_plate = fields.Char(string='License Plate', readonly=True)

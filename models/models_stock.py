@@ -6,7 +6,6 @@ import datetime
 from datetime import date, time
 from odoo import api, fields, models, _, tools
 ##
-from odoo.osv import expression
 from odoo.tools import DEFAULT_SERVER_DATETIME_FORMAT
 from odoo.tools.float_utils import float_is_zero
 from odoo.exceptions import AccessError, UserError, ValidationError, ValidationError, RedirectWarning
@@ -39,34 +38,18 @@ group by aaa.id, ptp."name", ptp.notes, ptp.company_id);
         """
         self.env.cr.execute(query)
 
-    def name_get(self): 
-        result = [] 
+    @api.depends('name', 'notes')
+    def _compute_display_name(self):
+        # Odoo 20: name_get ya no existe; el nombre mostrado es un campo calculado
         for fase in self:
-            if fase.notes == False:
-                lc_fase = "Sin Descripción"
-            else:
-                lc_fase = fase.notes
-            name = '%s {%s}' % (fase.name, ''.join(lc_fase)) 
-            result.append((fase.id, name))
-        return result
+            fase.display_name = '%s {%s}' % (fase.name, fase.notes or "Sin Descripción")
 
     @api.model
-    def _name_search(self, name='', args=None, operator='ilike', limit=100, name_get_uid=None):
-        '''# Accediendo al diccionario en la tercera posición de la lista (índice 2)
-        diccionario0 = args[0][0]
-        diccionario1 = args[0][1]
-        diccionario2 = args[0][2]
-        # Obtener el primer elemento (clave y valor)
-        clave, valor = next(iter(diccionario2.items()))
-        nargs = [[diccionario0, diccionario1, clave]]
-        '''
-        args = [] if args is None else args.copy() 
-        if not(name == '' and operator == 'ilike'): 
-            args += ['|', '|', 
-                ('name', operator, name), 
-                ('notes', operator, name)
-                  ] 
-        return super()._name_search(name=name, args=args, operator=operator, limit=limit, name_get_uid=name_get_uid)
+    def _search_display_name(self, operator, value):
+        # Odoo 20: reemplaza a _name_search; busca por nombre o por descripción
+        if operator in ('ilike', 'like', '=', '=ilike') and value:
+            return ['|', ('name', operator, value), ('notes', operator, value)]
+        return super()._search_display_name(operator, value)
 
 class JC_StockMove(models.Model):
     _inherit = "stock.move"

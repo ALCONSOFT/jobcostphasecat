@@ -27,14 +27,14 @@
                                         </t>
                                     </td>
                                     <td name="td_taxes">
-                                        <span t-out="', '.join(map(lambda x: x.description or x.name, line.taxes_id))"/>
+                                        <span t-out="', '.join(map(lambda x: x.description or x.name, line.tax_ids))"/>
                                     </td>
                                     <td class="text-center">
                                         <span t-field="line.date_planned"/>
                                     </td>
                                     <td class="text-end">
                                         <span t-field="line.product_qty"/>
-                                        <span t-field="line.product_uom.name" groups="uom.group_uom"/>
+                                        <span t-field="line.uom_id.name" groups="uom.group_uom"/>
                                     </td>
                                     <td class="text-end">
                                         <span t-field="line.price_unit"/>
