@@ -11,8 +11,7 @@ class ExtendedAccountAnalyticLine(models.Model):
     )
     phase_id = fields.Many2one("project.phaseproject",
                                string="Fase",
-                               tracking=True,
-                               domain="[('account_analytic_id', '=', account_analytic_id)]")
+                                                              domain="[('account_analytic_id', '=', account_analytic_id)]")
 
 
     @api.depends('account_id')

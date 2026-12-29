@@ -8,7 +8,7 @@ class JC_Category(models.Model):
     name = fields.Char('Nombre Categoria', required=True)
     active = fields.Boolean('Activo', default=True)
     code_category = fields.Char('Referencia', required=True)
-    cost_type = fields.Many2one('project.costtype', string = 'Tipo de Costos', tracking=True)
+    cost_type = fields.Many2one('project.costtype', string = 'Tipo de Costos')
 
 class JC_Cost_Type(models.Model):
     _name = "project.costtype"

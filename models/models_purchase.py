@@ -69,22 +69,16 @@ class PurchaseOrder(models.Model):
         ],
         string='Tipo Descuento Global',
         default='percentage',
-        tracking=True,
-        states={'draft': [('readonly', False)], 'sent': [('readonly', False)], 'to approve': [('readonly', False)], 'purchase': [('readonly', True)], 'done': [('readonly', True)], 'cancel': [('readonly', True)]}
-    )
+        tracking=True)
     global_discount_percentage = fields.Float(
         string='Descuento Global (%)',
         digits='Discount', # Standard Odoo precision for discounts
         default=0.0,
-        tracking=True,
-        states={'draft': [('readonly', False)], 'sent': [('readonly', False)], 'to approve': [('readonly', False)], 'purchase': [('readonly', True)], 'done': [('readonly', True)], 'cancel': [('readonly', True)]}
-    )
+        tracking=True)
     global_discount_fixed_amount = fields.Monetary(
         string='Descuento Global Fijo',
         default=0.0,
-        tracking=True,
-        states={'draft': [('readonly', False)], 'sent': [('readonly', False)], 'to approve': [('readonly', False)], 'purchase': [('readonly', True)], 'done': [('readonly', True)], 'cancel': [('readonly', True)]}
-    )
+        tracking=True)
     total_discount = fields.Monetary(
         string='Total Descuento',
         compute='_compute_total_discount',
@@ -686,20 +680,17 @@ class PurchaseOrderLine(models.Model):
     discount = fields.Float(string="Discount (%)", digits="Discount")
     phase_id = fields.Many2one("project.phaseproject",
                                string="Fase",
-                               tracking=True,
-                               domain="[('account_analytic_id', '=', account_analytic_id)]")
+                                                              domain="[('account_analytic_id', '=', account_analytic_id)]")
     discount_type = fields.Selection([
         ('percentage', 'Percentage'),
         ('fixed', 'Fixed Amount')],
         string='Tipo Descuento',
-        default='percentage',
-        tracking=True)
+        default='percentage')
     discount_fixed_amount = fields.Monetary(
         string='Descuento Fijo',
         compute='_compute_discount_fixed_amount',
         inverse='_inverse_discount_fixed_amount',
-        store=True,
-        tracking=True)
+        store=True)
     
 
     _discount_limit = models.Constraint(

@@ -418,25 +418,23 @@ class EthicsPuchasRequestLine(models.Model):
     vehicle_id = fields.Many2one('fleet.vehicle.data',
                                 string='Vehículo',
                                 index='btree_not_null',
-                                domain=[],
-                                tracking=True)
+                                domain=[])
 
     account_analytic_id = fields.Many2one('account.analytic.account',
                                             readonly=False,
                                             string='Cuenta Analítica',
-                                            default=lambda self: self._default_aaid(), tracking=True)
-    product_qty = fields.Float('Quantity', default=1, tracking=True)
-    product_uom = fields.Many2one('uom.uom', related='product_id.uom_id', tracking=True,
+                                            default=lambda self: self._default_aaid())
+    product_qty = fields.Float('Quantity', default=1)
+    product_uom = fields.Many2one('uom.uom', related='product_id.uom_id', 
         help="This comes from the product form.")
-    vendor_ids = fields.Many2many('res.partner', tracking=True)
+    vendor_ids = fields.Many2many('res.partner')
     # 2025.01.29: Agregando campo de Fase
     phase_id = fields.Many2one("project.phaseproject",
                                string="Fase",
-                               tracking=True,
-                               domain="[('account_analytic_id', '=', account_analytic_id)]")
+                                                              domain="[('account_analytic_id', '=', account_analytic_id)]")
 
     # 2025.02.17: Agregando funcionalidad de Secciones y Notas a la SdC
-    name = fields.Text(string='Descripción', required=True, store=True, readonly=False, tracking=True, default="New Product")
+    name = fields.Text(string='Descripción', required=True, store=True, readonly=False, default="New Product")
 
     def _default_vehicle_id(self):
         user_id = self.env.user.id
@@ -477,8 +475,8 @@ class EthicsPuchasRequestLine(models.Model):
         ('line_note', "Note")], default=False, help="Technical field for UX purpose.")
 
     sequence = fields.Integer(string='Sequence', default=10)
-    price_unit = fields.Float('Price Unit', digits='Product Price', tracking=True)
-    price_subtotal = fields.Float('Subtotal', store=True, tracking=True)
+    price_unit = fields.Float('Price Unit', digits='Product Price')
+    price_subtotal = fields.Float('Subtotal', store=True)
     state = fields.Selection(
         related='pr_id.state',
         string='Estado',
@@ -757,12 +755,11 @@ class PurchaseOrders(models.Model):
 class PurchaseOrderLine(models.Model):
     _inherit = 'purchase.order.line'
 
-    vehicle_id = fields.Many2one('fleet.vehicle.data', string='Vehículo', tracking=True)
+    vehicle_id = fields.Many2one('fleet.vehicle.data', string='Vehículo')
     account_analytic_id = fields.Many2one('account.analytic.account', readonly=False, string='Cuenta Analítica')
     phase_id = fields.Many2one("project.phaseproject",
                                string="Fase",
-                               tracking=True,
-                               domain="[('account_analytic_id', '=', account_analytic_id)]")
+                                                              domain="[('account_analytic_id', '=', account_analytic_id)]")
 
 class FleetVehicleData(models.Model):
     _name = 'fleet.vehicle.data'

@@ -26,7 +26,7 @@
                     <group>
                         <field name="internal_transfer"
                             groups="jobcostphasecat.group_double_internal_transfer"
-                            icon="fa-solid fa-exchange-alt"
+                            icon="swap_horiz"
                             class="oe_highlight"/>
                         <!--
                         <button name="action_create_internal_transfer" type="object" string="Crear Transferencia Interna Sencilla" class="oe_highlight"/>
@@ -35,7 +35,7 @@
                             type="object"
                             string="Crear Transferencia Interna Doble"
                             groups="jobcostphasecat.group_double_internal_transfer"
-                            icon="fa-solid fa-exchange-alt"
+                            icon="swap_horiz"
                             class="oe_highlight"/>
                     </group>
                 </page>

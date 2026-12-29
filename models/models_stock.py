@@ -75,16 +75,14 @@ class JC_StockMove(models.Model):
     vehicle_id = fields.Many2one(
         'fleet.vehicle', 
         string='Vehículo',
-        tracking=True,
-        help="Vehículo asignado para esta transferencia"
+                help="Vehículo asignado para esta transferencia"
     )
     # -------------------------
     category_id = fields.Many2one(
-        "project.category", string="Categoria", tracking=True)
+        "project.category", string="Categoria")
     phase_id = fields.Many2one("project.phaseproject",
                                string="Fase",
-                               tracking=True,
-                               domain="[('account_analytic_id', '=', account_analytic_id)]"
+                                                              domain="[('account_analytic_id', '=', account_analytic_id)]"
                                # Alconor: 2021-09-29: aclaración importante del uso de parametro: domain
                                # 'account_analytic_id': es el campo del modelo actual
                                #  analytic_account_id : es el campo relacionado many2one del modelo o vista relacionado.
@@ -166,8 +164,7 @@ class JC_StockMove(models.Model):
                 domini = self._bldf()
                 self.phase_id = fields.Many2one("project.phaseproject",
                                string="Fase",
-                               tracking=True,
-                               domain= domini
+                                                              domain= domini
                                )
 
                 return
@@ -208,7 +205,7 @@ class JC_StockMoveLine(models.Model):
     _inherit = "stock.move.line"
 
     category_id = fields.Many2one(
-        "project.category", string="Categoria", tracking=True)
+        "project.category", string="Categoria")
     account_analytic_id = fields.Many2one(
         'account.analytic.account',
         readonly=True,
@@ -233,12 +230,9 @@ class JC_StockMoveLine(models.Model):
     vehicle_id = fields.Many2one(
         'fleet.vehicle', 
         string='Vehículo',
-        tracking=True,
-        help="Vehículo asignado para esta transferencia"
+                help="Vehículo asignado para esta transferencia"
     )
     # -------------------------
     phase_id = fields.Many2one("project.phaseproject",
-                               string="Fase",
-                               tracking=True
-                               )
+                               string="Fase")
 

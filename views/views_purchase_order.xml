@@ -59,7 +59,7 @@
                 <xpath expr="//field[@name='order_line']/list" position="inside">
                     <button name="action_view_line_history"
                             type="object"
-                            icon="fa-history"
+                            icon="history"
                             string="Historial" />
                 </xpath>
 
