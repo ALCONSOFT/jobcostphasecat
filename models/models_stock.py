@@ -17,6 +17,7 @@ from odoo.tools.misc import formatLang, get_lang
 # CREACION DEL MODELO DE LA VISTA: FASES POR PROYECTO - PHASE PROJECT
 class JC_PhaseProject(models.Model):
     _name = 'project.phaseproject'
+    _description = 'Fases por proyecto (vista SQL)'
     _auto = False
 
     name = fields.Char(string='Phase Name', readonly=True)
@@ -210,7 +211,8 @@ class JC_StockMoveLine(models.Model):
         'account.analytic.account',
         readonly=True,
         string='Cuenta Analítica',
-        compute='_compute_account_analytic_id',
+        # Odoo 20 avisa si un campo es calculado y relacionado a la vez; lo que
+        # siempre rigió fue el related (el compute se descartaba).
         related='move_id.account_analytic_id',
         store=True)
     # Alconor: 2025.06.03

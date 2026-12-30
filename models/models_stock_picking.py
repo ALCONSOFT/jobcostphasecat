@@ -111,6 +111,7 @@ class ZZ_StockPicking(models.Model):
 
 class JC_closed_date_transference(models.Model):
     _name = 'stock.picking.closed'
+    _description = 'Cierre de transferencias'
 
     name = fields.Char('Fecha Cierre de Transacciones', default="Cerradas las transferencias al dia: ")
     closed_date = fields.Datetime(
@@ -119,6 +120,7 @@ class JC_closed_date_transference(models.Model):
 
 class JC_mensaje(models.Model):
     _name = 'stock.mensaje'
+    _description = 'Mensaje de alerta de inventario'
 
     name = fields.Char('Titulo', default='Alerta!!!')
     descripcion = fields.Char('Descripción', default='Cuidado!.  Haga click para continuar!')

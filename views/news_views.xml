@@ -61,15 +61,15 @@
                                 </div>
                                 <div class="o_kanban_card_content" style="font-size:13px;">
                                     <div>
-                                        <i class="oi" data-icon="person"/>
+                                        <i class="oi" data-icon="person" aria-label="Empleado"/>
                                         <field name="employee_id" options="{'no_open': True}"/>
                                     </div>
                                     <div>
-                                        <i class="oi" data-icon="business"/>
+                                        <i class="oi" data-icon="business" aria-label="Departamento"/>
                                         <field name="department_id" options="{'no_open': True}"/>
                                     </div>
                                     <div>
-                                        <i class="oi" data-icon="calendar_today"/>
+                                        <i class="oi" data-icon="calendar_today" aria-label="Fecha"/>
                                         <field name="request_date"/>
                                     </div>
                                     <div>
